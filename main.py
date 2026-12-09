@@ -26,6 +26,10 @@ ENTRY = (
 def main():
     if not 1 <= len(ENTRY) <= 240 or ENTRY.count(".") != 2:
         raise SystemExit("entry must be one or two sentences of 1-240 characters")
+    # The call must name its prices: where ETH is, where it is headed,
+    # and the exact level that proves it wrong.
+    if ENTRY.count("$") != 3:
+        raise SystemExit("entry must name three dollar prices")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
